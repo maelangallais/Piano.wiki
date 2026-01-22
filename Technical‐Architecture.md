@@ -13,7 +13,7 @@
 The audio engine is based on a complex architecure of nearly 50 connections, including an effects chain and final mastering.
 
 
-<img src="./docs/AudioConnectionPlan.svg" alt="Pipeline Audio" style="max-width: 100%; height: auto;">
+<img src="https://github.com/maelangallais/Piano/blob/main/docs/AudioConnectionPlan.svg" alt="Pipeline Audio" style="max-width: 100%; height: auto;">
 
 
-> 💡 **Note :** The image above is a preview. For a full technical deep dive and high-precision zoom, please download the **[Visio source file here](./docs/AudioConnectionPlan.vsdx)**.
+> 💡 **Note :** The image above is a preview. For a full technical deep dive and high-precision zoom, please download the **[Visio source file here](https://github.com/maelangallais/Piano/blob/main/docs/AudioConnectionPlan.vsdx)**.
