@@ -17,30 +17,30 @@ Recommended external IR packs:
 Sure, it may not be ultra-realistic, but it’s more than enough: it works well, it sounds fine, and it does the job.
 
 ---
-
 ## 🎵 SoundFonts & MIDI
 
-⚠️ Please note that the overall output level of some instruments — or even specific notes — may sound unexpectedly low. For example, in the best_for_low_data.sf2 soundfont, certain instruments are routed to the reverb effects processor at only 11% of their full level. As a result, they may sound up to 10 times quieter than expected.
-Others are sent at just 1%, making them almost inaudible.
-🎧 This behavior is **not a bug**, nor an issue with this synthesizer — it’s part of the original design of the soundfont itself. While it may seem unusual, that’s how the author intended it.
+On first launch, **3 SoundFonts** (`airfont_320_neo`, `Creative (emu10k1) 8MBGMSFX`, `midi_sequencer`) and **10 sample `.mid` files** are automatically added to your recent files so you can test the synthesizer right away.
 
-To mitigate this, the app includes a **toggle** to adjust how these effects are handled when they are activated in the effects window. You will find a button, either green or red and wihtout icon to activate / deactivate the inputs from `.sf2` files and only care about _your_ inputs.
+You can also import your own `.sf2` and `.mid` files. SoundFonts under 20MB are saved automatically in IndexedDB; larger files (which load with a progress bar) can be pinned manually if you want to keep them across sessions.
 
-You can import your own `.sf2` files, but some are too large to be saved persistently. Files under 20MB are saved; larger files must be pinned manually in IndexedDB.
+⚠️ Please note that the overall output level of some instruments — or even specific notes — may sound unexpectedly low. For example, in some soundfonts, certain instruments are routed to the reverb or chorus effects at only 11% (or even 1%) of their full level, making them much quieter than expected when those effects are turned on.  
+🎧 This behavior is **not a bug**, nor an issue with this synthesizer — it’s part of the original design of the soundfont itself.
+
+To mitigate this, the app includes a **toggle** in the Reverb and Chorus panels inside the effects window: a green/red button (without an icon) lets you enable or disable `.sf2` effect send levels so the app only uses _your_ settings.
 
 Recommended free SF2s (Wayback Machine):
 
-| Name | Size | Link |
+| Name | Size | Status / Link |
 |------|------|------|
-| Creative (emu10k1) 8MBGMSFX | 7.2MB | [🔗 Download](https://archive.org/download/free-soundfonts-sf2-2019-04/Creative%20%28emu10k1%298MBGMSFX.SF2) |
-| airfont_320_neo | 18.8MB | [🔗 Download](https://archive.org/download/free-soundfonts-sf2-2019-04/airfont_320_neo.sf2) |
+| Creative (emu10k1) 8MBGMSFX | 7.2MB | Included by default · [🔗 Download](https://archive.org/download/free-soundfonts-sf2-2019-04/Creative%20%28emu10k1%298MBGMSFX.SF2) |
+| airfont_320_neo | 18.8MB | Included by default · [🔗 Download](https://archive.org/download/free-soundfonts-sf2-2019-04/airfont_320_neo.sf2) |
 | airfont_340 | 76.8MB | [🔗 Download](https://archive.org/download/free-soundfonts-sf2-2019-04/airfont_340.sf2) |
 | airfont_380_final | 263.1MB | [🔗 Download](https://archive.org/download/free-soundfonts-sf2-2019-04/airfont_380_final.sf2) |
 
-Those are the best I came up with (and I heard about the airfont that are apparently really good) but if you want to check it by yourself the best place to do so (for me) is on the WayBack Machine (but you can surely find SoundFonts else where by yourself if you want to!): 
+Those are the best I came up with (the airfont series in particular sounds really good), but if you want to browse more by yourself, the Wayback Machine archive is a great place to look:  
 [WayBack Machine page](https://archive.org/download/free-soundfonts-sf2-2019-04)
 
-> Fully compatible with SoundFont 2 specs !!
+> Compatible with SoundFont 2 specs (including 24-bit SF2.04 files)!
 
 ---
 
@@ -48,3 +48,12 @@ Those are the best I came up with (and I heard about the airfont that are appare
 
 - **SoundFont (`.sf2`) mode:** Each voice uses its own real-time SF2 ADSR envelope (Delay, Attack, Hold, Decay, Sustain, Release), reacting dynamically to Note-Off and the sustain pedal. Held instruments (strings, organs, pads) play as long as they are held and release cleanly on Note-Off, while percussive/plucked instruments (pianos, guitars) resonate naturally with sustain.
 - **Classic piano mode:** Recorded piano notes already include their natural decay, with a dynamic release applied on key release. The custom ADSR panel in the Effects window can be toggled on to shape classic piano notes.
+
+---
+
+## 🎨 Per-Key SF2 Instrument Assignment
+
+When a `.sf2` file is loaded, you can assign specific SoundFont instruments directly inside the key reassignment window:
+- **Keyboard Mode:** assign a different instrument per piano key (great for keyboard splits).
+- **Piano Mode:** assign multiple computer keys to the same piano note with different instruments, or map a single computer key to multiple notes playing different instruments at the same time.
+- Assigned instruments appear as **color-coded badges** on the keys (with full SF2 names on hover) and in a **scrollable legend bar** above the piano to highlight or clear any instrument in one click.
