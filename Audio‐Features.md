@@ -46,16 +46,5 @@ Those are the best I came up with (and I heard about the airfont that are appare
 
 ## 🔊 ADSR Behavior
 
-- `.sf2` notes automatically receive a basic ADSR envelope on load.
-- Real recorded piano notes already include their natural decay.
-- When you apply your own ADSR, it **layers on top** of the existing one.
-- This can cause unusual results but is usually subtle and acceptable.
-
-A **dynamic release** is applied by default when you release a key.
-It can feel quite rough or even awkward, and I fully agree — it’s far from perfect.
-Accurately predicting how long a sound should take to fade out is tricky, and I haven't found a reliable way to improve it yet.
-So yes, it may sound a bit off or unnatural in some cases, but that’s just how it is for now.
-
-I prefer being transparent about this rather than pretending everything works flawlessly.
-
-It only happens on the sounds from `.sf2` files. I mean, there's a dynamic release with the basic piano too but I tried my best to make it as near as perfect as I could and it's fine but for the other intruments, I did not try to find the perfect release time... 
+- **SoundFont (`.sf2`) mode:** Each voice uses its own real-time SF2 ADSR envelope (Delay, Attack, Hold, Decay, Sustain, Release), reacting dynamically to Note-Off and the sustain pedal. Held instruments (strings, organs, pads) play as long as they are held and release cleanly on Note-Off, while percussive/plucked instruments (pianos, guitars) resonate naturally with sustain.
+- **Classic piano mode:** Recorded piano notes already include their natural decay, with a dynamic release applied on key release. The custom ADSR panel in the Effects window can be toggled on to shape classic piano notes.
